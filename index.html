@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizen Leap — Tarifario 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --noir:   #08060A;
+  --ink:    #0F0C12;
+  --card:   #130F17;
+  --gold:   #C8922A;
+  --gold2:  #E8B84B;
+  --copper: #C96A38;
+  --cream:  #EDE1C8;
+  --muted:  #7A6E60;
+  --faint:  rgba(200,146,42,0.08);
+  --border: rgba(200,146,42,0.14);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--noir);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Noise overlay ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity:0.6;
+}
+
+/* ── Layout ── */
+.page {
+  position:relative; z-index:1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 32px 100px;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  margin-bottom: 72px;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 9vw, 76px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.wordmark strong {
+  font-weight: 700;
+  color: var(--gold2);
+  font-style: italic;
+}
+
+.tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px auto 0;
+  max-width: 320px;
+}
+.divider-line { flex:1; height:1px; background: linear-gradient(to right, transparent, var(--gold), transparent); opacity:0.3; }
+.divider-diamond {
+  width:6px; height:6px; background: var(--gold); opacity:0.6;
+  transform: rotate(45deg); flex-shrink:0;
+}
+
+/* ── Service list ── */
+.services { display:flex; flex-direction:column; gap:2px; }
+
+/* ── Service item ── */
+.service {
+  position:relative;
+  display:grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0 24px;
+  align-items: start;
+  padding: 32px 28px 32px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.service.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.4s ease;
+}
+
+.service:first-child { border-top: 1px solid var(--border); }
+
+.service::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(90deg, var(--faint), transparent);
+  opacity:0;
+  transition: opacity 0.4s ease;
+  pointer-events:none;
+}
+.service:hover::before { opacity:1; }
+.service:hover { padding-left: 6px; transition: padding 0.3s ease, background 0.4s ease; }
+
+/* Roman numeral */
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.5;
+  letter-spacing: 1px;
+  padding-top: 4px;
+  user-select: none;
+}
+
+/* Info block */
+.service-body { display:flex; flex-direction:column; gap:8px; }
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3vw, 24px);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.service-desc {
+  font-size: 12.5px;
+  font-weight: 300;
+  color: rgba(237,225,200,0.55);
+  line-height: 1.75;
+  max-width: 480px;
+}
+
+.service-tags {
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;
+}
+.tag {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--copper);
+  border: 1px solid rgba(201,106,56,0.25);
+  padding: 3px 10px;
+}
+
+/* Price block */
+.service-price {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.price-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* dotted leader line between name and price (decorative, desktop) */
+@media (min-width:640px) {
+  .service-body { position:relative; }
+}
+
+/* ── Nota legal ── */
+.notice {
+  margin-top: 52px;
+  padding: 24px 28px;
+  border-left: 2px solid rgba(201,106,56,0.4);
+  background: rgba(201,106,56,0.04);
+  position:relative;
+}
+
+.notice::before {
+  content:'Nota';
+  position:absolute; top:-1px; left:28px;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--copper); font-weight:500;
+  background:var(--noir); padding:0 8px;
+  top:-6px;
+}
+
+.notice p {
+  font-size: 11.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(237,225,200,0.5);
+}
+
+.notice p strong { color: rgba(237,225,200,0.75); font-weight:500; }
+
+/* ── CTA ── */
+.cta-section {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.cta-overline {
+  font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--muted); font-weight:400;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #0A0806;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 18px 48px;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 0 0 0 rgba(200,146,42,0.3);
+  position: relative;
+  overflow:hidden;
+}
+
+.btn-primary::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, #fff4, transparent);
+  opacity:0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover::before { opacity:1; }
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(200,146,42,0.28);
+}
+
+.btn-icon { font-size:16px; }
+
+.cta-subtext {
+  font-size:11px; color:var(--muted); font-weight:300;
+  max-width:320px; line-height:1.7;
+}
+
+/* ── Footer stamp ── */
+footer {
+  margin-top: 80px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.footer-brand {
+  font-family:'Cormorant Garamond', serif;
+  font-size:16px; font-weight:600;
+  color:rgba(237,225,200,0.25);
+  letter-spacing:-0.5px;
+}
+
+.footer-year {
+  font-size:10px; letter-spacing:3px;
+  color:rgba(237,225,200,0.2); font-weight:300; text-transform:uppercase;
+}
+
+/* ── Mobile ── */
+@media (max-width:600px) {
+  .page { padding: 56px 20px 72px; }
+  .service {
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+  }
+  .service-price {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 8px;
+  }
+  .service-num { padding-top: 3px; }
+  footer { flex-direction:column; gap:8px; text-align:center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service { opacity:1; transform:none; transition:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <span class="eyebrow">Producción Audiovisual & Diseño</span>
+    <h1 class="wordmark">Kaizen <strong>Leap</strong></h1>
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-diamond"></span>
+      <span class="divider-line"></span>
+    </div>
+    <p class="tagline">Tarifario de Servicios Individuales &nbsp;·&nbsp; 2026</p>
+  </header>
+
+  <!-- SERVICES -->
+  <div class="services">
+
+    <div class="service">
+      <span class="service-num">I</span>
+      <div class="service-body">
+        <h2 class="service-name">Video Comercial High-End</h2>
+        <p class="service-desc">Producción audiovisual cinematográfica de principio a fin. Concepto creativo, guion técnico, filmación en locación, edición avanzada, gradación de color y diseño sonoro profesional.</p>
+        <div class="service-tags">
+          <span class="tag">Filmación</span>
+          <span class="tag">Edición</span>
+          <span class="tag">Color Grading</span>
+          <span class="tag">Audio</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <span class="price-amount">$600.000</span>
+        <span class="price-label">COP · Por Video</span>
+      </div>
+    </div>
+
+    <div class="service">
+      <span class="service-num">II</span>
+      <div class="service-body">
+        <h2 class="service-name">Reel / TikTok / Short Vertical</h2>
+        <p class="service-desc">Contenido vertical de alto impacto optimizado para algoritmos. Gancho psicológico en los primeros 3 segundos, transiciones fluidas y subtítulos premium con retención garantizada.</p>
+        <div class="service-tags">
+          <span class="tag">Vertical</span>
+          <span class="tag">Subtítulos</span>
+          <span class="tag">Retención</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <span class="price-amount">$95.000</span>
+        <span class="price-label">COP · Por Pieza</span>
+      </div>
+    </div>
+
+    <div class="service">
+      <span class="service-num">III</span>
+      <div class="service-body">
+        <h2 class="service-name">Fotografía Comercial de Producto</h2>
+        <p class="service-desc">Captura publicitaria en alta definición con control de iluminación artificial, retoque digital estético y exportación optimizada para catálogos, e-commerce y feeds.</p>
+        <div class="service-tags">
+          <span class="tag">HD</span>
+          <span class="tag">Retoque</span>
+          <span class="tag">Catálogo</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <span class="price-amount">$25.000</span>
+        <span class="price-label">COP · Por Imagen</span>
+      </div>
+    </div>
+
+    <div class="service">
+      <span class="service-num">IV</span>
+      <div class="service-body">
+        <h2 class="service-name">Pieza Gráfica Publicitaria</h2>
+        <p class="service-desc">Diseño digital a medida para redes sociales. Fotocomposición limpia, jerarquía tipográfica alineada a tu identidad y layouts persuasivos de alta conversión.</p>
+        <div class="service-tags">
+          <span class="tag">Redes Sociales</span>
+          <span class="tag">Fotocomposición</span>
+          <span class="tag">Ad Creative</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <span class="price-amount">$50.000</span>
+        <span class="price-label">COP · Por Diseño</span>
+      </div>
+    </div>
+
+    <div class="service">
+      <span class="service-num">V</span>
+      <div class="service-body">
+        <h2 class="service-name">Historia Animada Dinámica</h2>
+        <p class="service-desc">Diseño exclusivo para historias con micro-animaciones de alto impacto visual. Ideal para lanzamientos flash, CTAs inmediatos y dinámicas de interacción directa con tu audiencia.</p>
+        <div class="service-tags">
+          <span class="tag">Animación</span>
+          <span class="tag">Stories</span>
+          <span class="tag">CTA</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <span class="price-amount">$18.000</span>
+        <span class="price-label">COP · Por Historia</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <p>
+      <strong>Servicios individuales:</strong> Las tarifas no incluyen módulos estratégicos recurrentes — cronograma mensual de contenido, reportes de métricas, presentador fijo de marca ni administración de pauta en Meta Ads. Para producciones fuera del área base de cobertura, se calcularán viáticos de traslado del equipo técnico.
+    </p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <span class="cta-overline">¿Listo para producir?</span>
+    <a href="https://wa.me/573181066522?text=Hola%20Kaizen%20Leap!%20Deseo%20contratar%20un%20servicio%20individual%20del%20tarifario." class="btn-primary">
+      <span class="btn-icon">✦</span>
+      Reservar Producción
+      <span class="btn-icon">✦</span>
+    </a>
+    <p class="cta-subtext">Respondemos en menos de 2 horas. Agenda una llamada de diagnóstico sin costo.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Kaizen Leap</span>
+    <span class="footer-year">Medellín &nbsp;·&nbsp; Colombia &nbsp;·&nbsp; 2026</span>
+  </footer>
+
+</div>
+
+<script>
+// Staggered scroll reveal
+const items = document.querySelectorAll('.service');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const idx = [...items].indexOf(entry.target);
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, idx * 90);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+items.forEach(el => observer.observe(el));
+
+// Immediate trigger for items already in view
+window.addEventListener('load', () => {
+  items.forEach((el, i) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      setTimeout(() => el.classList.add('visible'), i * 90);
+    }
+  });
+});
+</script>
+</body>
+</html>
